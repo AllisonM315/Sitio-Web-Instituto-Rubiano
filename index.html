@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Instituto Rubiano – Panamá</title>
+    <meta name="description" content="Página informativa de ejemplo sobre el Instituto Rubiano en Panamá.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <header>
+        <div class="container nav">
+            <div class="brand">
+                <div class="brand-badge" aria-hidden="true"></div>
+                <div>Instituto Rubiano</div>
+            </div>
+            <nav>
+                <a href="#programas">Programas</a>
+                <a href="#admision">Admisión</a>
+                <a href="#contacto">Contacto</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <div class="hero-inner">
+                <div>
+                    <div class="badge">Panamá</div>
+                    <h1 class="title">Instituto <span class="highlight">Rubiano</span></h1>
+                    <p class="lead">Ejemplo de sitio informativo en una sola página. Personaliza el contenido con la historia, misión, visión y ofertas académicas reales del Instituto Rubiano en Panamá.</p>
+                    <div class="cta-row">
+                        <a class="btn btn-primary" href="#admision">Comenzar solicitud</a>
+                        <a class="btn" href="#programas">Ver programas</a>
+                    </div>
+                </div>
+                <div class="panel">
+                    <h2 style="margin-bottom:10px;">Datos rápidos</h2>
+                    <div class="grid-3">
+                        <div>
+                            <div class="tag">Niveles</div>
+                            <p><strong>Media / Bachillerato</strong></p>
+                        </div>
+                        <div>
+                            <div class="tag">Modalidad</div>
+                            <p><strong>Presencial</strong></p>
+                        </div>
+                        <div>
+                            <div class="tag">Ubicación</div>
+                            <p><strong>Panamá</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="programas" class="section">
+            <div class="panel">
+                <h2>Programas y áreas de estudio</h2>
+                <div class="grid-2">
+                    <div>
+                        <p>Reemplaza esta lista con los programas reales del Instituto Rubiano:</p>
+                        <ul>
+                            <li>Bachillerato en Ciencias</li>
+                            <li>Bachillerato en Comercio</li>
+                            <li>Bachillerato Industrial</li>
+                            <li>Actividades extracurriculares: robótica, deportes, arte</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p>Enfatiza los valores institucionales y el perfil del egresado.</p>
+                        <ul>
+                            <li>Énfasis en pensamiento crítico y trabajo en equipo</li>
+                            <li>Competencias digitales y ciudadanía responsable</li>
+                            <li>Vinculación con la comunidad</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="admision" class="section">
+            <div class="panel">
+                <h2>Proceso de admisión</h2>
+                <ol style="margin:0; padding-left:18px;">
+                    <li>Completa el formulario de preinscripción (ejemplo abajo).</li>
+                    <li>Adjunta documentos requeridos (boletín, cédula/pasaporte, foto).</li>
+                    <li>Asiste a entrevista y evaluación diagnóstica (si aplica).</li>
+                    <li>Recibe confirmación y realiza matrícula.</li>
+                </ol>
+
+                <form style="margin-top:16px; display:grid; gap:12px;" onsubmit="event.preventDefault(); handleSubmit();">
+                    <div class="grid-2">
+                        <label>
+                            Nombre del estudiante
+                            <input required type="text" name="nombre" placeholder="Nombre y apellido" style="width:100%; padding:10px 12px; border-radius:10px; border:1px solid rgba(148,163,184,.25); background:#0b1220; color:var(--text); outline-color: var(--ring);">
+                        </label>
+                        <label>
+                            Nivel de ingreso
+                            <select name="nivel" required style="width:100%; padding:10px 12px; border-radius:10px; border:1px solid rgba(148,163,184,.25); background:#0b1220; color:var(--text);">
+                                <option value="">Selecciona…</option>
+                                <option>7°</option>
+                                <option>8°</option>
+                                <option>9°</option>
+                                <option>10°</option>
+                                <option>11°</option>
+                                <option>12°</option>
+                            </select>
+                        </label>
+                    </div>
+                    <label>
+                        Correo de contacto
+                        <input required type="email" name="correo" placeholder="tu@correo.com" style="width:100%; padding:10px 12px; border-radius:10px; border:1px solid rgba(148,163,184,.25); background:#0b1220; color:var(--text);">
+                    </label>
+                    <label>
+                        Observaciones
+                        <textarea name="obs" rows="3" placeholder="Cuéntanos algo importante…" style="width:100%; padding:10px 12px; border-radius:10px; border:1px solid rgba(148,163,184,.25); background:#0b1220; color:var(--text);"></textarea>
+                    </label>
+                    <div>
+                        <button class="btn btn-primary" type="submit">Enviar preinscripción</button>
+                        <span id="form-status" style="margin-left:10px; color: var(--muted);"></span>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <section id="contacto" class="section">
+            <div class="panel">
+                <h2>Contacto y ubicación</h2>
+                <div class="grid-2">
+                    <div>
+                        <p><strong>Dirección:</strong> Panamá (reemplaza con dirección exacta)</p>
+                        <p><strong>Teléfono:</strong> +507 XXX-XXXX</p>
+                        <p><strong>Correo:</strong> admisiones@institutorubiano.pa</p>
+                        <p class="muted">Sustituye los datos por la información oficial del centro educativo.</p>
+                    </div>
+                    <div>
+                        <div style="aspect-ratio: 16 / 9; background:#0b1220; border:1px solid rgba(148,163,184,.25); border-radius:12px; display:flex; align-items:center; justify-content:center; color:var(--muted);">
+                            Mapa/Embed (opcional)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="panel">
+                <h2>Historia, misión y visión</h2>
+                <p>Incluye aquí una breve reseña histórica, la misión institucional, la visión a futuro y los principales logros del Instituto Rubiano. Este contenido es demostrativo; personalízalo con fuentes oficiales.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="container footer">
+        © <span id="year"></span> Instituto Rubiano — Página de muestra creada para fines demostrativos.
+    </footer>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+        function handleSubmit() {
+            const status = document.getElementById('form-status');
+            status.textContent = 'Gracias. Hemos recibido tu preinscripción (ejemplo).';
+            setTimeout(() => { status.textContent = ''; }, 4000);
+        }
+    </script>
+</body>
+</html>
+
+
