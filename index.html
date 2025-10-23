@@ -26,39 +26,38 @@
     </header>
 
     <main class="container">
-        <section class="hero">
-            <div class="hero-inner">
-                <div>
-                    <div class="badge">Panamá</div>
-                    <h1 class="title">Instituto <span class="highlight">Rubiano</span></h1>
-                    <p class="lead">Historia</p>
-                    <div class="cta-row">
-                        <a class="btn btn-primary" href="#Datos relevantes">Informate más</a>
-                        <a class="btn" href="#Bachilleres">Ver bachilleres</a>
+        <section class="hero hero-fullbleed hero--centered" id="top-hero">
+            <div class="hero-scrim"></div>
+            <div class="container" style="position:relative; z-index:1;">
+                <h1 class="title">
+                    <span style="display:block;">Instituto</span>
+                    <span class="highlight" style="display:block;">Rubiano</span>
+                </h1>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="panel">
+                <h2 style="margin-bottom:10px;">Datos rápidos</h2>
+                <div class="grid-3">
+                    <div>
+                        <div class="tag">Niveles</div>
+                        <p><strong>Media / Bachillerato</strong></p>
                     </div>
-                </div>
-                <div class="panel">
-                    <h2 style="margin-bottom:10px;">Datos rápidos</h2>
-                    <div class="grid-3">
-                        <div>
-                            <div class="tag">Niveles</div>
-                            <p><strong>Media / Bachillerato</strong></p>
-                        </div>
-                        <div>
-                            <div class="tag">Modalidad</div>
-                            <p><strong>Presencial</strong></p>
-                        </div>
-                        <div>
-                            <div class="tag">Ubicación</div>
-                            <p><strong>Panamá</strong></p>
-                        </div>
+                    <div>
+                        <div class="tag">Modalidad</div>
+                        <p><strong>Presencial</strong></p>
+                    </div>
+                    <div>
+                        <div class="tag">Ubicación</div>
+                        <p><strong>Panamá-San</strong></p>
                     </div>
                 </div>
             </div>
         </section>
 
         <section id="Bachilleres" class="section">
-            <div class="panel">
+            <div class="panel" style="text-align:center;">
                 <h2>Áreas de estudio</h2>
                 <div class="grid-2">
                     <div>
@@ -83,7 +82,7 @@
         </section>
 
         <section id="admision" class="section">
-            <div class="panel">
+            <div class="panel" style="text-align:center;">
                 <h2>Proceso de admisión</h2>
                 <ol style="margin:0; padding-left:18px;">
                     <li>Completa el formulario de preinscripción (ejemplo abajo).</li>
@@ -128,7 +127,7 @@
         </section>
 
         <section id="contacto" class="section">
-            <div class="panel">
+            <div class="panel" style="text-align:center;">
                 <h2>Contacto y ubicación</h2>
                 <div class="grid-2">
                     <div>
@@ -147,7 +146,7 @@
         </section>
 
         <section class="section">
-            <div class="panel">
+            <div class="panel" style="text-align:center;">
                 <h2>Valores, misión y visión</h2>
                 <p>Misión: Formar ciudadanos críticos, responsables y creativos, con valores éticos y compromiso con la comunidad.
                     Visión: Ser un referente educativo en San Miguelito por su calidad académica y proyectos comunitarios.
@@ -167,6 +166,22 @@
             status.textContent = 'Gracias. Hemos recibido tu preinscripción (ejemplo).';
             setTimeout(() => { status.textContent = ''; }, 4000);
         }
+            const fileInput = document.getElementById('hero-image-input');
+            const hero = document.getElementById('top-hero');
+            if (fileInput && hero) {
+                fileInput.addEventListener('change', () => {
+                    const file = fileInput.files && fileInput.files[0];
+                    if (!file) {
+                        hero.style.backgroundImage = '';
+                        return;
+                    }
+                    const reader = new FileReader();
+                    reader.onload = (ev) => {
+                        hero.style.backgroundImage = `url(${ev.target.result})`;
+                    };
+                    reader.readAsDataURL(file);
+                });
+            }
     </script>
 </body>
 </html>
