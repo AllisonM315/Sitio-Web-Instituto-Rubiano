@@ -53,6 +53,14 @@ header {
     background: linear-gradient(135deg, var(--brand), var(--accent));
     box-shadow: 0 6px 18px rgba(37,99,235,.35);
 }
+/* Logo image in the navbar */
+.brand-logo {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    object-fit: cover;
+    box-shadow: 0 6px 18px rgba(37,99,235,.35);
+}
 .nav a {
     color: var(--text);
     text-decoration: none;
@@ -116,6 +124,10 @@ li { margin-bottom: 8px; }
     .grid-3 { grid-template-columns: 1fr; }
     .grid-2 { grid-template-columns: 1fr; }
 }
+
+/* Alinear las listas a la izquierda solo en la sección Bachilleres */
+#Bachilleres .grid-2 { justify-items: start; text-align: left; }
+#Bachilleres ul { text-align: left; }
 
 /* Full-bleed, centered hero like the reference */
 .hero-fullbleed {

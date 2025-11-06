@@ -14,12 +14,12 @@
     <header>
         <div class="container nav">
             <div class="brand">
-                <div class="brand-badge" aria-hidden="true"></div>
+                <img class="brand-logo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQV3ccYrIPOF6ppgeIq917ZUzHwSfMQhatwRd2cTT7f1y-DbjKa79Wd13ipdlzFVWEFDBc&usqp=CAU" alt="Logo Instituto Rubiano">
                 <div>Instituto Rubiano</div>
             </div>
             <nav>
                 <a href="#Bachilleres">Programas</a>
-                <a href="#Datos relevantes">Datos relevantes</a>
+                <a href="#datos-relevantes">Datos relevantes</a>
                 <a href="#contacto">Contacto</a>
             </nav>
         </div>
@@ -32,6 +32,20 @@
                 <h1 class="title">
                     <Rubiano style="display:block;">Instituto <span class="highlight" style="color: blue;">Rubiano</span></Rubiano>
                 </h1>
+            </div>
+        </section>
+
+        <section id="datos-relevantes" class="section">
+            <div class="panel">
+                <h2 style="margin-bottom:10px;">Datos relevantes</h2>
+                <p>El Instituto Rubiano fue fundado el 14 de abril de 1970, mediante el decreto No. 134, y en 1974 se trasladó a su ubicación actual desde donde operaba en el Instituto Monseñor Francisco Beckman. El instituto, ubicado en el distrito de San Miguelito, ha celebrado más de medio siglo de historia educativa y ha participado en diversos programas, como el Reto Verde de Colegiales C7.</p>
+                <ul style="margin-top:12px;">
+                    <li><strong>Fundación:</strong> 14 de abril de 1970, según el decreto No. 134.</li>
+                    <li><strong>Traslado a su ubicación actual:</strong> En 1974 se movió desde el Instituto Monseñor Francisco Beckman a su sede actual.</li>
+                    <li><strong>Aniversario:</strong> En 2025 celebró sus 55 años de trayectoria educativa, de acuerdo con un reporte de <a href="#" class="muted">Instagram</a>.</li>
+                    <li><strong>Participación en eventos:</strong> Ha participado en iniciativas como el Reto Verde de Colegiales C7, junto con otros colegios, como se puede ver en <a href="#" class="muted">Telemetro</a>.</li>
+                    <li><strong>Capacidad:</strong> Es uno de los planteles educativos más grandes de Panamá, con una matrícula que supera los 4,000 estudiantes.</li>
+                </ul>
             </div>
         </section>
 
@@ -49,7 +63,7 @@
                     </div>
                     <div>
                         <div class="tag">Ubicación</div>
-                        <p><strong>Panamá-San</strong></p>
+                        <p><strong>San Miguelito</strong></p>
                     </div>
                 </div>
             </div>
@@ -60,7 +74,7 @@
                 <h2>Áreas de estudio</h2>
                 <div class="grid-2">
                     <div>
-                        <p>Bachilleres en el Instituto Rubiano:</p>
+                        <p><strong>BACHILLERES EN EL INSTITUTO RUBIANO:</strong></p>
                         <ul>
                             <li>Bachillerato en Ciencias</li>
                             <li>Bachillerato en Humanidades</li>
@@ -69,7 +83,7 @@
                         </ul>
                     </div>
                     <div>
-                        <p>Enfatiza los valores institucionales y el perfil del egresado.</p>
+                        <p><strong>ENFATIZA LOS VALORES INSTITUCIONALES Y EL PERFIL DEL EGRESADO.</strong></p>
                         <ul>
                             <li>Énfasis en pensamiento crítico y trabajo en equipo</li>
                             <li>Competencias digitales y ciudadanía responsable</li>
@@ -80,50 +94,7 @@
             </div>
         </section>
 
-        <section id="admision" class="section">
-            <div class="panel" style="text-align:center;">
-                <h2>Proceso de admisión</h2>
-                <ol style="margin:0; padding-left:18px;">
-                    <li>Completa el formulario de preinscripción (ejemplo abajo).</li>
-                    <li>Adjunta documentos requeridos (boletín, cédula/pasaporte, foto).</li>
-                    <li>Asiste a entrevista y evaluación diagnóstica (si aplica).</li>
-                    <li>Recibe confirmación y realiza matrícula.</li>
-                </ol>
-
-                <form style="margin-top:16px; display:grid; gap:12px;" onsubmit="event.preventDefault(); handleSubmit();">
-                    <div class="grid-2">
-                        <label>
-                            Nombre del estudiante
-                            <input required type="text" name="nombre" placeholder="Nombre y apellido" style="width:100%; padding:10px 12px; border-radius:10px; border:1px solid rgba(148,163,184,.25); background:#0b1220; color:var(--text); outline-color: var(--ring);">
-                        </label>
-                        <label>
-                            Nivel de ingreso
-                            <select name="nivel" required style="width:100%; padding:10px 12px; border-radius:10px; border:1px solid rgba(148,163,184,.25); background:#0b1220; color:var(--text);">
-                                <option value="">Selecciona…</option>
-                                <option>7°</option>
-                                <option>8°</option>
-                                <option>9°</option>
-                                <option>10°</option>
-                                <option>11°</option>
-                                <option>12°</option>
-                            </select>
-                        </label>
-                    </div>
-                    <label>
-                        Correo de contacto
-                        <input required type="email" name="correo" placeholder="tu@correo.com" style="width:100%; padding:10px 12px; border-radius:10px; border:1px solid rgba(148,163,184,.25); background:#0b1220; color:var(--text);">
-                    </label>
-                    <label>
-                        Observaciones
-                        <textarea name="obs" rows="3" placeholder="Cuéntanos algo importante…" style="width:100%; padding:10px 12px; border-radius:10px; border:1px solid rgba(148,163,184,.25); background:#0b1220; color:var(--text);"></textarea>
-                    </label>
-                    <div>
-                        <button class="btn btn-primary" type="submit">Envianos tus comentarios al instagram</button>
-                        <span id="form-status" style="margin-left:10px; color: var(--muted);"></span>
-                    </div>
-                </form>
-            </div>
-        </section>
+        
 
         <section id="contacto" class="section">
             <div class="panel" style="text-align:center;">
@@ -132,12 +103,18 @@
                     <div>
                         <p><strong>Dirección:</strong> Panamá (Victoriano Lorenzo, San Miguelito.)</p>
                         <p><strong>Teléfono:</strong> +507 517-6368</p>
-                        <p><strong>Instagram:</strong> @ir_1970</p>
+                        <p><strong>Instagram:</strong> <a href="https://www.instagram.com/ir_1970/" target="_blank" rel="noopener noreferrer">@ir_1970</a></p>
                         <p class="muted">Tenemos más de 3.000 en nuestro plantel educativo.</p>
                     </div>
                     <div>
-                        <div style="aspect-ratio: 16 / 9; background:#0b1220; border:1px solid rgba(148,163,184,.25); border-radius:12px; display:flex; align-items:center; justify-content:center; color:var(--muted);">
-                            Mapa/Embed (opcional)
+                        <div style="aspect-ratio: 16 / 9; border:1px solid rgba(148,163,184,.25); border-radius:12px; overflow:hidden;">
+                            <iframe
+                                src="https://www.google.com/maps?q=2FPW+7HJ,+C.+Fátima,+Panamá,+Provincia+de+Panamá&output=embed"
+                                style="width:100%; height:100%; border:0;"
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade"
+                                allowfullscreen>
+                            </iframe>
                         </div>
                     </div>
                 </div>
@@ -145,17 +122,25 @@
         </section>
 
         <section class="section">
-            <div class="panel" style="text-align:center;">
-                <h2>Valores, misión y visión</h2>
-                <p>Misión: Formar ciudadanos críticos, responsables y creativos, con valores éticos y compromiso con la comunidad.
-                    Visión: Ser un referente educativo en San Miguelito por su calidad académica y proyectos comunitarios.
-                    Valores: Respeto, responsabilidad, solidaridad, excelencia.</p>
+            <div class="panel" style="text-align:left;">
+                <h2 style="text-align:center;">Valores, misión y visión</h2>
+                <div style="display: grid; gap: 20px; margin-top: 20px;">
+                    <div>
+                        <p><strong>Misión:</strong> Formar ciudadanos críticos, responsables y creativos, con valores éticos y compromiso con la comunidad.</p>
+                    </div>
+                    <div>
+                        <p><strong>Visión:</strong> Ser un referente educativo en San Miguelito por su calidad académica y proyectos comunitarios.</p>
+                    </div>
+                    <div>
+                        <p><strong>Valores:</strong> Respeto, responsabilidad, solidaridad, excelencia.</p>
+                    </div>
+                </div>
             </div>
         </section>
     </main>
 
     <footer class="container footer">
-        © <span id="year"></span> Instituto Rubiano — Página de muestra creada para fines demostrativos.
+        © Derechos reservados<span id="year"></span> — Sitio web desarrollado por <a href="https://github.com/AllisonM315" target="_blank" rel="noopener noreferrer" style="color: white;">Allison Muñoz</a> Para el instituto Rubiano.
     </footer>
 
     <script>
