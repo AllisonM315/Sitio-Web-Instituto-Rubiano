@@ -139,7 +139,7 @@ li { margin-bottom: 8px; }
 .hero-scrim {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(2,6,23,.75), rgba(2,6,23,.55));
+    background: linear-gradient(180deg, rgba(0,0,0,.6), rgba(0,0,0,.4));
     pointer-events: none;
 }
 .hero--centered .title {
