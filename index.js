@@ -11,7 +11,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const brandColor = getComputedStyle(root).getPropertyValue('--brand')?.trim() || '#2563eb';
 
     const transformStates = new WeakMap();
-    const filterStates = new WeakMap();
 
     const setTransformState = (element, key, value) => {
         if (!element) {
@@ -28,20 +27,40 @@ document.addEventListener('DOMContentLoaded', () => {
         element.style.transform = transformValue || '';
     };
 
-    const setFilterState = (element, key, value) => {
-        if (!element) {
-            return;
+    const yearSpan = document.getElementById('year');
+    if (yearSpan) {
+        yearSpan.textContent = new Date().getFullYear();
+    }
+
+    const formStatus = document.getElementById('form-status');
+    if (formStatus) {
+        const form = formStatus.closest('form');
+        if (form) {
+            form.addEventListener('submit', (event) => {
+                event.preventDefault();
+                formStatus.textContent = 'Gracias. Hemos recibido tu preinscripción (ejemplo).';
+                window.setTimeout(() => {
+                    formStatus.textContent = '';
+                }, 4000);
+            });
         }
-        const state = filterStates.get(element) || {};
-        if (value === null || value === undefined) {
-            delete state[key];
-        } else {
-            state[key] = value;
-        }
-        filterStates.set(element, state);
-        const filterValue = Object.values(state).join(' ').trim();
-        element.style.filter = filterValue || '';
-    };
+    }
+
+    const heroImageInput = document.getElementById('hero-image-input');
+    if (heroImageInput && hero) {
+        heroImageInput.addEventListener('change', () => {
+            const file = heroImageInput.files && heroImageInput.files[0];
+            if (!file) {
+                hero.style.backgroundImage = '';
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                hero.style.backgroundImage = `url(${event.target?.result || ''})`;
+            };
+            reader.readAsDataURL(file);
+        });
+    }
 
     const backToTop = document.createElement('button');
     backToTop.type = 'button';
@@ -161,7 +180,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (entry.isIntersecting) {
                     entry.target.style.opacity = '1';
                     setTransformState(entry.target, 'reveal', 'translateY(0)');
-                    setFilterState(entry.target, 'reveal', 'blur(0px)');
                     observer.unobserve(entry.target);
                 }
             });
@@ -170,12 +188,48 @@ document.addEventListener('DOMContentLoaded', () => {
         revealTargets.forEach((target, index) => {
             target.style.opacity = '0';
             setTransformState(target, 'reveal', 'translateY(28px)');
-            setFilterState(target, 'reveal', 'blur(18px)');
-            target.style.transition = `opacity .8s ease, transform .8s ease, filter .9s ease`;
+            target.style.transition = `opacity .8s ease, transform .8s ease`;
             target.style.transitionDelay = `${(index % 3) * 0.06}s`;
             revealObserver.observe(target);
         });
     }
+
+    const enhanceContainers = () => {
+        if (prefersReducedMotion) {
+            return;
+        }
+        const containers = Array.from(document.querySelectorAll('.container'));
+        if (containers.length === 0) {
+            return;
+        }
+
+        const containerObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                const target = entry.target;
+                if (entry.isIntersecting) {
+                    setTransformState(target, 'containerReveal', 'translateY(0) scale(1)');
+                    target.style.opacity = '1';
+                    target.style.boxShadow = '0 18px 44px rgba(15,23,42,.45)';
+                } else {
+                    setTransformState(target, 'containerReveal', 'translateY(24px) scale(0.98)');
+                    target.style.opacity = '0.55';
+                    target.style.boxShadow = '0 6px 20px rgba(15,23,42,.25)';
+                }
+            });
+        }, { threshold: 0.35, rootMargin: '0px 0px -10%' });
+
+        containers.forEach((container) => {
+            if (container.closest('header')) {
+                return;
+            }
+            container.style.willChange = `${container.style.willChange ? `${container.style.willChange}, ` : ''}transform, opacity`;
+            container.style.transition = `${container.style.transition ? `${container.style.transition}, ` : ''}transform .85s cubic-bezier(.22,1,.36,1), opacity .85s ease, box-shadow .85s ease`;
+            setTransformState(container, 'containerReveal', 'translateY(24px) scale(0.98)');
+            container.style.opacity = '0.45';
+            container.style.boxShadow = '0 6px 20px rgba(15,23,42,.25)';
+            containerObserver.observe(container);
+        });
+    };
 
     let headerState = { scrolled: false };
     let updateSectionProgress = () => {};
@@ -276,82 +330,43 @@ document.addEventListener('DOMContentLoaded', () => {
         hero.style.position = hero.style.position || 'relative';
     }
 
-    const createFloatingOrbs = () => {
-        if (!hero) {
+    const createAmbientAurora = () => {
+        if (prefersReducedMotion) {
             return;
         }
-        const orbContainer = document.createElement('div');
-        Object.assign(orbContainer.style, {
-            position: 'absolute',
-            inset: '0',
+
+        const auroraLayer = document.createElement('div');
+        auroraLayer.setAttribute('aria-hidden', 'true');
+        Object.assign(auroraLayer.style, {
+            position: 'fixed',
+            inset: '-40%',
+            background: `
+                radial-gradient(120% 120% at 10% 20%, rgba(37,99,235,.16), transparent 55%),
+                radial-gradient(120% 140% at 70% 0%, rgba(147,197,253,.14), transparent 60%),
+                radial-gradient(110% 150% at 40% 80%, rgba(59,130,246,.18), transparent 65%)
+            `,
+            opacity: '0.24',
+            mixBlendMode: 'screen',
             pointerEvents: 'none',
-            overflow: 'hidden',
             zIndex: '0',
-            filter: 'drop-shadow(0 18px 40px rgba(37,99,235,.38))'
+            transform: 'translate3d(0,0,0) scale(1.1)',
+            transition: 'opacity 1.4s ease'
         });
-        hero.appendChild(orbContainer);
+        document.body.appendChild(auroraLayer);
 
-        const orbCount = 6;
-        const bounds = { width: hero.offsetWidth, height: hero.offsetHeight };
-        const orbs = Array.from({ length: orbCount }).map((_, index) => {
-            const orb = document.createElement('div');
-            const size = 48 + Math.random() * 72;
-            Object.assign(orb.style, {
-                position: 'absolute',
-                width: `${size}px`,
-                height: `${size}px`,
-                borderRadius: '999px',
-                background: `radial-gradient(circle at 30% 30%, ${accentColor}, transparent 70%)`,
-                opacity: '0',
-                transition: prefersReducedMotion ? 'none' : 'opacity 1.8s ease',
-                mixBlendMode: 'screen'
-            });
-            orbContainer.appendChild(orb);
-            return {
-                element: orb,
-                baseX: 0.1 + Math.random() * 0.8,
-                baseY: 0.1 + Math.random() * 0.8,
-                swingX: 0.06 + Math.random() * 0.12,
-                swingY: 0.05 + Math.random() * 0.15,
-                speed: 0.12 + Math.random() * 0.18,
-                delay: index * 420 + Math.random() * 240,
-                size
-            };
-        });
-
-        let heroRect = hero.getBoundingClientRect();
-        const updateBounds = () => {
-            heroRect = hero.getBoundingClientRect();
-            bounds.width = heroRect.width;
-            bounds.height = heroRect.height;
+        let time = 0;
+        const animateAurora = () => {
+            time += 0.0045;
+            const x = Math.sin(time * 0.8) * 14;
+            const y = Math.cos(time * 1.1) * 10;
+            const scale = 1.08 + Math.sin(time * 0.6) * 0.04;
+            const rotate = Math.sin(time * 0.5) * 3;
+            auroraLayer.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${rotate}deg) scale(${scale})`;
+            auroraLayer.style.opacity = prefersReducedMotion ? '0.16' : '0.24';
+            requestAnimationFrame(animateAurora);
         };
-
-        const animate = (time) => {
-            if (prefersReducedMotion) {
-                return;
-            }
-            orbs.forEach((orb) => {
-                const t = (time + orb.delay) * orb.speed * 0.001;
-                const x = (orb.baseX + Math.sin(t) * orb.swingX) * bounds.width;
-                const y = (orb.baseY + Math.cos(t * 0.9) * orb.swingY) * bounds.height;
-                const scale = 0.78 + Math.sin(t * 1.4) * 0.12;
-                orb.element.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${scale})`;
-                orb.element.style.opacity = '0.9';
-            });
-            requestAnimationFrame(animate);
-        };
-
-        window.addEventListener('resize', () => {
-            updateBounds();
-        });
-
-        updateBounds();
-        requestAnimationFrame(animate);
+        requestAnimationFrame(animateAurora);
     };
-
-    if (!prefersReducedMotion) {
-        createFloatingOrbs();
-    }
 
     const setupHeroMotto = () => {
         if (!hero) {
@@ -408,7 +423,7 @@ document.addEventListener('DOMContentLoaded', () => {
         section.style.position = section.style.position || 'relative';
         section.style.overflow = section.style.overflow || 'hidden';
         if (!prefersReducedMotion) {
-            section.style.transition = `${section.style.transition ? `${section.style.transition}, ` : ''}filter .7s ease, transform .7s ease`;
+            section.style.transition = `${section.style.transition ? `${section.style.transition}, ` : ''}transform .7s ease, box-shadow .7s ease`;
         }
 
         const badge = document.createElement('div');
@@ -439,17 +454,21 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         section.appendChild(badge);
 
-        const scrim = document.createElement('div');
-        Object.assign(scrim.style, {
+        const glintOverlay = document.createElement('div');
+        Object.assign(glintOverlay.style, {
             position: 'absolute',
-            inset: '0',
-            background: 'linear-gradient(180deg, rgba(11,18,32,0.72), transparent 40%, transparent 60%, rgba(11,18,32,0.82))',
-            opacity: prefersReducedMotion ? '0' : '0.85',
-            transition: prefersReducedMotion ? 'none' : 'opacity .7s ease',
+            top: '-20%',
+            left: '-35%',
+            width: '70%',
+            height: '140%',
+            background: `linear-gradient(115deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.55) 45%, rgba(147,197,253,.0) 75%)`,
+            opacity: '0',
+            transform: 'translateX(-120%) skewX(-12deg)',
             pointerEvents: 'none',
-            zIndex: '0'
+            zIndex: '1',
+            filter: 'blur(8px)'
         });
-        section.appendChild(scrim);
+        section.appendChild(glintOverlay);
 
         const progressRail = document.createElement('div');
         Object.assign(progressRail.style, {
@@ -474,17 +493,42 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         progressRail.appendChild(progressFill);
 
-        return { section, badge, progressRail, progressFill, scrim };
+        return { section, badge, progressRail, progressFill, glintOverlay };
     });
+
+    const triggerSectionGlint = (descriptor) => {
+        if (prefersReducedMotion) {
+            return;
+        }
+        const { glintOverlay } = descriptor;
+        if (!glintOverlay) {
+            return;
+        }
+        glintOverlay.style.animation = 'none';
+        glintOverlay.style.opacity = '1';
+        // Force reflow to restart animation
+        // eslint-disable-next-line no-void
+        void glintOverlay.offsetWidth;
+        glintOverlay.style.animation = 'section-glint-sweep 1.6s cubic-bezier(.22,.61,.36,1)';
+        window.setTimeout(() => {
+            glintOverlay.style.opacity = '0';
+        }, 1700);
+    };
 
     const updateSectionBadgeVisibility = (entry) => {
         const descriptor = sectionDescriptors.find((item) => item.section === entry.target);
-        if (!descriptor || prefersReducedMotion) {
+        if (!descriptor) {
+            return;
+        }
+        if (prefersReducedMotion) {
+            descriptor.badge.style.opacity = '0.65';
+            descriptor.badge.style.transform = 'rotate(180deg)';
             return;
         }
         if (entry.isIntersecting) {
             descriptor.badge.style.opacity = '1';
             descriptor.badge.style.transform = 'rotate(180deg) translateY(-6px)';
+            triggerSectionGlint(descriptor);
         } else {
             descriptor.badge.style.opacity = '0';
             descriptor.badge.style.transform = 'rotate(180deg) translateY(6px)';
@@ -496,10 +540,19 @@ document.addEventListener('DOMContentLoaded', () => {
             entries.forEach(updateSectionBadgeVisibility);
         }, { threshold: 0.25 });
         sectionDescriptors.forEach(({ section }) => badgeObserver.observe(section));
+        requestAnimationFrame(() => {
+            sectionDescriptors.forEach((descriptor) => {
+                const rect = descriptor.section.getBoundingClientRect();
+                const inViewport = rect.top < (window.innerHeight || document.documentElement.clientHeight) && rect.bottom > 0;
+                if (inViewport) {
+                    triggerSectionGlint(descriptor);
+                }
+            });
+        });
     }
 
     updateSectionProgress = () => {
-        sectionDescriptors.forEach(({ section, progressFill, progressRail, scrim }) => {
+        sectionDescriptors.forEach(({ section, progressFill, progressRail, glintOverlay }) => {
             const rect = section.getBoundingClientRect();
             const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
             const total = rect.height + viewportHeight;
@@ -513,16 +566,16 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             if (!prefersReducedMotion) {
-                const blurStrength = (1 - clampedProgress) ** 1.4 * 22;
-                setFilterState(section, 'progress', `blur(${blurStrength.toFixed(2)}px)`);
-                if (scrim) {
-                    scrim.style.opacity = `${0.85 * (1 - clampedProgress ** 1.5)}`;
+                const depth = 0.45 + clampedProgress * 0.35;
+                const accentGlow = 0.18 + clampedProgress * 0.25;
+                section.style.boxShadow = `0 18px 44px rgba(2,6,23,${depth.toFixed(2)}), inset 0 0 0 1px rgba(148,163,184,.12)`;
+                section.style.background = `linear-gradient(180deg, rgba(15,23,42,${0.78 + clampedProgress * 0.12}), rgba(15,23,42,0.62))`;
+                if (glintOverlay && clampedProgress > 0.92) {
+                    glintOverlay.style.opacity = '0';
                 }
             } else {
-                setFilterState(section, 'progress', null);
-                if (scrim) {
-                    scrim.style.opacity = '0';
-                }
+                section.style.boxShadow = '';
+                section.style.background = '';
             }
         });
     };
@@ -573,5 +626,86 @@ document.addEventListener('DOMContentLoaded', () => {
     updateSectionProgress();
     updatePanelScrollDynamics();
     setupHeroMotto();
+    // createAmbientAurora(); // Desactivado - filtro azul removido
+    enhanceContainers();
 });
 
+
+// Carrusel
+let currentSlideIndex = 0;
+let carouselInterval;
+
+function showSlide(index) {
+    const slides = document.querySelectorAll('.carousel-slide');
+    const indicators = document.querySelectorAll('.indicator');
+    
+    if (!slides.length) return;
+    
+    if (index >= slides.length) {
+        currentSlideIndex = 0;
+    } else if (index < 0) {
+        currentSlideIndex = slides.length - 1;
+    } else {
+        currentSlideIndex = index;
+    }
+    
+    slides.forEach((slide, i) => {
+        slide.classList.remove('active');
+        if (i === currentSlideIndex) {
+            slide.classList.add('active');
+        }
+    });
+    
+    indicators.forEach((indicator, i) => {
+        indicator.classList.remove('active');
+        if (i === currentSlideIndex) {
+            indicator.classList.add('active');
+        }
+    });
+}
+
+function moveCarousel(direction) {
+    showSlide(currentSlideIndex + direction);
+    resetCarouselInterval();
+}
+
+function goToSlide(index) {
+    showSlide(index);
+    resetCarouselInterval();
+}
+
+function resetCarouselInterval() {
+    clearInterval(carouselInterval);
+    carouselInterval = setInterval(() => {
+        showSlide(currentSlideIndex + 1);
+    }, 6000);
+}
+
+// Inicializar carrusel
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => {
+        showSlide(0);
+        carouselInterval = setInterval(() => {
+            showSlide(currentSlideIndex + 1);
+        }, 6000);
+    });
+} else {
+    showSlide(0);
+    carouselInterval = setInterval(() => {
+        showSlide(currentSlideIndex + 1);
+    }, 6000);
+}
+
+// Pausar carrusel cuando el usuario interactúa
+document.addEventListener('DOMContentLoaded', () => {
+    const carousel = document.querySelector('.carousel');
+    if (carousel) {
+        carousel.addEventListener('mouseenter', () => {
+            clearInterval(carouselInterval);
+        });
+        
+        carousel.addEventListener('mouseleave', () => {
+            resetCarouselInterval();
+        });
+    }
+});
